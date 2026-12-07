@@ -5,3 +5,5 @@ test("Invalid student data returns 400", async () => {
 
   assert.equal(res.status, 400);
 });
+
+// Student API validation tests
