@@ -1,1 +1,15 @@
+app.get("/search", (req, res) => {
+  const name = req.query.name;
 
+  if (!name) {
+    return res.status(400).json({
+      error: "Student name is required"
+    });
+  }
+
+  const results = students.filter(s =>
+    s.name.toLowerCase().includes(name.toLowerCase())
+  );
+
+  res.json(results);
+});
